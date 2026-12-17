@@ -6,6 +6,7 @@
 package Ejercicios;
 
 
+import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
@@ -125,6 +126,9 @@ public class Ejercicio02 {
 		        
 		        // Comprobar con un bucle for en qué años tu cumpleaós ha cadído el mismo dia de la semana
 		        
+		        try {
+		        	
+		        
 		        for (int i = year; i <= 2023; i++) {
 		        	LocalDate fecha = LocalDate.of(i, mes, dia); // creamos una fecha para cada año
 		        	if (fecha.getDayOfWeek() == fechaNacimiento.getDayOfWeek()) {
@@ -134,6 +138,9 @@ public class Ejercicio02 {
 		        		System.out.println(fecha.format(formato));
 		        	}
 		        	
+		        }
+		        } catch (DateTimeException ex1) {
+		        	System.out.println("Inválido no existe ese día en ese mes y ese año");
 		        }
 		        System.out.printf("Tu cumpleaños ha coincidido %d veces.", contador);
 
